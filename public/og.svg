@@ -1,0 +1,36 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="50%" stop-color="#6b21a8" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="1080" cy="80" r="220" fill="#c084fc" opacity="0.2" />
+  <circle cx="200" cy="540" r="260" fill="#38bdf8" opacity="0.18" />
+  <text x="80" y="200" font-family="'Inter', 'Geist', sans-serif" font-size="48" fill="#cbd5f5" letter-spacing="0.12em" opacity="0.75">
+    STATWIZ
+  </text>
+  <text x="80" y="280" font-family="'Inter', 'Geist', sans-serif" font-size="84" font-weight="600" fill="#f8fafc">
+    Sports betting intelligence
+  </text>
+  <text x="80" y="360" font-family="'Inter', 'Geist', sans-serif" font-size="32" fill="#cbd5f5" opacity="0.8">
+    18 books · slip evaluator · Alfred concierge · bettor-friendly insights
+  </text>
+  <rect x="80" y="410" width="520" height="120" rx="28" fill="rgba(15,23,42,0.65)" stroke="rgba(255,255,255,0.15)" />
+  <text x="110" y="458" font-family="'Inter', 'Geist', sans-serif" font-size="24" fill="#f8fafc">
+    PrizePicks · DraftKings · FanDuel · BetMGM · Caesars · Bet365
+  </text>
+  <text x="110" y="500" font-family="'Inter', 'Geist', sans-serif" font-size="20" fill="#cbd5f5" opacity="0.85">
+    Fast filters, slip evaluator, and Alfred-powered explanations.
+  </text>
+  <rect x="760" y="430" width="320" height="80" rx="40" fill="url(#glow)" />
+  <text x="820" y="482" font-family="'Inter', 'Geist', sans-serif" font-size="28" fill="#0f172a" font-weight="600">
+    statwiz.app
+  </text>
+</svg>
