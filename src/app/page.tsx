@@ -12,6 +12,7 @@ import {
   Spline,
   Sparkles,
 } from "lucide-react";
+import { featuredLines, sampleSlip } from "@/data/mock-lines";
 
 const heroStats = [
   { label: "Sportsbooks & DFS feeds", value: "18", hint: "PrizePicks → FanDuel" },
@@ -132,6 +133,12 @@ const roadmap = [
   },
 ];
 
+const confidenceStyles = {
+  hot: { label: "On fire", badge: "text-pink-200 bg-pink-500/20 border-pink-400/40" },
+  steady: { label: "Steady", badge: "text-emerald-200 bg-emerald-500/15 border-emerald-400/30" },
+  watch: { label: "Keep an eye", badge: "text-amber-200 bg-amber-500/15 border-amber-400/30" },
+};
+
 const personalization = [
   {
     title: "Default to their book",
@@ -216,6 +223,49 @@ export default function Home() {
               </ul>
             </div>
           ))}
+        </section>
+
+        <section className="rounded-3xl border border-white/10 bg-white/5 p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-wide text-white/60">Sample signals</p>
+              <h2 className="text-2xl font-semibold text-white">Live board preview (mock data)</h2>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs text-white/70">
+              <LineChart className="size-4 text-lime-200" aria-hidden />
+              Powered by local mock odds until feeds go live.
+            </div>
+          </div>
+          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+            {featuredLines.map((line) => {
+              const style = confidenceStyles[line.confidence];
+              return (
+                <div key={line.lineId} className="rounded-2xl border border-white/10 bg-slate-950/50 p-5">
+                  <div className="flex items-center justify-between text-xs text-white/60">
+                    <span>{line.book}</span>
+                    <span>{line.sport}</span>
+                  </div>
+                  <h3 className="mt-3 text-xl font-semibold text-white">{line.playerName}</h3>
+                  <p className="text-sm text-white/60">{line.team} vs {line.opponent}</p>
+                  <div className="mt-4 flex items-center justify-between rounded-2xl bg-white/5 p-3">
+                    <div>
+                      <p className="text-xs uppercase tracking-wide text-white/50">{line.statLabel}</p>
+                      <p className="text-2xl font-semibold text-white">{line.lineValue}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-white/50">L5 avg</p>
+                      <p className="text-xl font-semibold text-white">{line.lastFiveAverage.toFixed(1)}</p>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-sm text-white/70">{line.trendNote}</p>
+                  <div className="mt-4 flex items-center justify-between text-sm text-white/70">
+                    <span>Hit {Math.round(line.hitRate * 100)}% L5</span>
+                    <span className={`rounded-full border px-3 py-1 text-[11px] ${style.badge}`}>{style.label}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <section className="rounded-3xl border border-white/10 bg-white/5 p-8">
@@ -345,6 +395,48 @@ export default function Home() {
             ].map((filter) => (
               <div key={filter} className="rounded-2xl border border-white/10 bg-slate-900/40 p-4 text-sm text-white/80">
                 {filter}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-white/10 bg-white/5 p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-wide text-white/60">Slip evaluator</p>
+              <h2 className="text-2xl font-semibold text-white">Paste, parse, flag, suggest</h2>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs text-white/70">
+              <Bot className="size-4 text-violet-200" aria-hidden />
+              Alfred narrates why each leg is safe or spicy.
+            </div>
+          </div>
+          <div className="mt-6 grid gap-4">
+            {sampleSlip.map((leg, idx) => (
+              <div key={leg.playerName} className="rounded-2xl border border-white/10 bg-slate-900/50 p-5">
+                <div className="flex items-center justify-between text-xs text-white/60">
+                  <span>Leg {idx + 1}</span>
+                  <span>{leg.book}</span>
+                </div>
+                <div className="mt-2 flex flex-wrap items-baseline gap-3 text-white">
+                  <h3 className="text-xl font-semibold">{leg.playerName}</h3>
+                  <span className="text-sm text-white/70">{leg.statLabel}</span>
+                </div>
+                <div className="mt-3 grid gap-4 sm:grid-cols-3">
+                  <div className="rounded-xl bg-white/5 p-3 text-center">
+                    <p className="text-xs text-white/50">Book line</p>
+                    <p className="text-2xl font-semibold">{leg.lineValue}</p>
+                  </div>
+                  <div className="rounded-xl bg-white/5 p-3 text-center">
+                    <p className="text-xs text-white/50">Statwiz projection</p>
+                    <p className="text-2xl font-semibold">{leg.ourProjection.toFixed(1)}</p>
+                  </div>
+                  <div className="rounded-xl bg-white/5 p-3 text-center">
+                    <p className="text-xs text-white/50">Flag</p>
+                    <p className="text-lg font-semibold capitalize">{leg.riskFlag}</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm text-white/75">{leg.note}</p>
               </div>
             ))}
           </div>
