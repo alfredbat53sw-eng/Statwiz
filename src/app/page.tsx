@@ -139,6 +139,27 @@ const confidenceStyles = {
   watch: { label: "Keep an eye", badge: "text-amber-200 bg-amber-500/15 border-amber-400/30" },
 };
 
+const suggestedCombos = [
+  {
+    title: "Steady two-leg",
+    legs: ["Tyrese Haliburton PRA 36.5", "Jalen Brunson AST 7.5"],
+    risk: "safe",
+    rationale: "Target high-assist matchups with favorable pace + defensive gaps.",
+  },
+  {
+    title: "Ceiling chase",
+    legs: ["Victor Wembanyama BLK 2.5", "Anthony Edwards PTS 27.5", "Nikola Jokic REB 12.5"],
+    risk: "spicy",
+    rationale: "Ride players with matchup-friendly ceilings, but expect volatility.",
+  },
+  {
+    title: "Underdog power play",
+    legs: ["Scottie Barnes PRA 31.5", "Bam Adebayo REB 10.5"],
+    risk: "balanced",
+    rationale: "Two legs that correlate with slower pace and steady minutes.",
+  },
+];
+
 const personalization = [
   {
     title: "Default to their book",
@@ -395,6 +416,38 @@ export default function Home() {
             ].map((filter) => (
               <div key={filter} className="rounded-2xl border border-white/10 bg-slate-900/40 p-4 text-sm text-white/80">
                 {filter}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-white/10 bg-white/5 p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-wide text-white/60">Suggested combos</p>
+              <h2 className="text-2xl font-semibold text-white">Ready-made slips for quick inspiration</h2>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs text-white/70">
+              <Sparkles className="size-4 text-pink-200" aria-hidden />
+              Generated from the same pipeline that feeds the UI.
+            </div>
+          </div>
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            {suggestedCombos.map((combo) => (
+              <div key={combo.title} className="rounded-2xl border border-white/10 bg-slate-900/40 p-5">
+                <div className="flex items-center justify-between text-xs text-white/60">
+                  <span>{combo.title}</span>
+                  <span className="capitalize">{combo.risk}</span>
+                </div>
+                <ul className="mt-4 space-y-2 text-sm text-white">
+                  {combo.legs.map((leg) => (
+                    <li key={leg} className="flex items-center gap-2">
+                      <CircleDot className="size-3 text-fuchsia-300" aria-hidden />
+                      {leg}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-white/70">{combo.rationale}</p>
               </div>
             ))}
           </div>

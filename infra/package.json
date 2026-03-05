@@ -1,0 +1,19 @@
+{
+  "name": "statwiz-infra",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ts-node-esm src/jobs/worker.ts",
+    "schedule": "ts-node-esm src/jobs/scheduler.ts"
+  },
+  "dependencies": {
+    "bullmq": "^5.7.11",
+    "dayjs": "^1.11.10",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
